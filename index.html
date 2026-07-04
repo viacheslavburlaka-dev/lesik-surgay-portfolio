@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesik Surgay - Full Stack Developer Portfolio</title>
+  <!-- Fonts: Inter (clean, modern) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg-primary: #0a1a2f;
+      --color-bg-secondary: #0d1b2a;
+      --color-bg-tertiary: #112240;
+      --color-text-primary: #e0e0e0;
+      --color-text-secondary: #b0b0b0;
+      --color-accent: #64b5f6;
+      --color-accent-dark: #42a5f5;
+      --color-border: rgba(100, 181, 246, 0.15);
+      --color-shadow: rgba(0, 0, 0, 0.3);
+      --font-primary: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-pill: 9999px;
+      --transition: all 0.2s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-primary);
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      background-color: var(--color-bg-secondary);
+      border-bottom: 1px solid var(--color-border);
+      padding: 1rem 0;
+      z-index: 100;
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-text-primary);
+    }
+
+    /* Hero Section */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 0;
+      background-color: var(--color-bg-primary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(10, 26, 47, 0.8), rgba(13, 27, 42, 0.6));
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(to right, var(--color-accent), var(--color-accent-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 2rem;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: var(--color-bg-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--color-accent);
+      border: 2px solid var(--color-accent);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--color-accent);
+      color: var(--color-bg-primary);
+    }
+
+    /* About Section */
+    #about {
+      padding: 6rem 0;
+      background-color: var(--color-bg-secondary);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 3rem;
+      color: var(--color-text-primary);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--color-accent);
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+
+    .about-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      background-color: var(--color-bg-tertiary);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      min-width: 120px;
+      border: 1px solid var(--color-border);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .about-image {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      background: linear-gradient(45deg, #0f1c2e, #112240);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+      font-style: italic;
+    }
+
+    /* Experience Section */
+    #experience {
+      padding: 6rem 0;
+      background-color: var(--color-bg-primary);
+    }
+
+    .experience-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .experience-card {
+      background-color: var(--color-bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+
+    .experience-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px var(--color-shadow);
+    }
+
+    .experience-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .experience-card h3::before {
+      content: '💻';
+    }
+
+    .experience-card h4 {
+      font-size: 1.125rem;
+      margin-bottom: 0.75rem;
+      color: var(--color-text-primary);
+    }
+
+    .experience-card p {
+      color: var(--color-text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .experience-tag {
+      display: inline-block;
+      background-color: var(--color-bg-tertiary);
+      color: var(--color-accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Projects Section */
+    #projects {
+      padding: 6rem 0;
+      background-color: var(--color-bg-secondary);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background-color: var(--color-bg-tertiary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px var(--color-shadow);
+    }
+
+    .project-image {
+      height: 200px;
+      background: linear-gradient(45deg, #0f1c2e, #112240);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+      font-style: italic;
+    }
+
+    .project-content {
+      padding: 1.5rem;
+    }
+
+    .project-content h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--color-accent);
+    }
+
+    .project-content p {
+      color: var(--color-text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .project-tech span {
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-secondary);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      border: 1px solid var(--color-border);
+    }
+
+    .project-links {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .project-links a {
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+
+    .project-links .github {
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+    }
+
+    .project-links .demo {
+      background-color: var(--color-accent);
+      color: var(--color-bg-primary);
+    }
+
+    /* Skills Section */
+    #skills {
+      padding: 6rem 0;
+      background-color: var(--color-bg-primary);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .skills-category {
+      background-color: var(--color-bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid var(--color-border);
+    }
+
+    .skills-category h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skills-category h3::before {
+      content: '⚡';
+    }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-tag {
+      background-color: var(--color-bg-tertiary);
+      color: var(--color-text-primary);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      text-align: center;
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+
+    .skill-tag:hover {
+      background-color: var(--color-accent);
+      color: var(--color-bg-primary);
+    }
+
+    /* Contact Section */
+    #contact {
+      padding: 6rem 0;
+      background-color: var(--color-bg-secondary);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .contact-content {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-content h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: var(--color-accent);
+    }
+
+    .contact-content p {
+      color: var(--color-text-secondary);
+      margin-bottom: 2rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      background-color: var(--color-bg-tertiary);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+    }
+
+    .contact-item i {
+      font-size: 1.5rem;
+      color: var(--color-accent);
+      width: 40px;
+      text-align: center;
+    }
+
+    .contact-item div {
+      text-align: left;
+    }
+
+    .contact-item h4 {
+      font-size: 1.125rem;
+      margin-bottom: 0.25rem;
+      color: var(--color-text-primary);
+    }
+
+    .contact-item p {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .social-links a {
+      width: 50px;
+      height: 50px;
+      background-color: var(--color-bg-tertiary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-primary);
+      font-size: 1.25rem;
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background-color: var(--color-accent);
+      color: var(--color-bg-primary);
+      transform: translateY(-3px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .about-content,
+      .experience-content,
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav-content">
+      <div class="logo">Lesik Surgay</div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Lesik Surgay</h1>
+        <p>Full Stack Developer with 20+ Years of Experience</p>
+        <div class="cta-buttons">
+          <a href="#projects" class="btn btn-primary">View Work</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <h2>Passionate About Building Digital Experiences</h2>
+          <p>With over two decades of hands-on experience in software development, I've built everything from complex game engines to scalable web applications. My journey began with a fascination for how things work, leading me to master both the art and science of full-stack development.</p>
+          <p>I specialize in creating robust, scalable solutions that not only meet business requirements but delight users. Whether it's crafting performant frontend interfaces or architecting reliable backend systems, I bring a holistic approach to every project.</p>
+          <div class="about-stats">
+            <div class="stat-item">
+              <span class="stat-number">20+</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">50+</span>
+              <span class="stat-label">Projects Completed</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">10+</span>
+              <span class="stat-label">Technologies Mastered</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <div>Full Stack Developer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="experience-content">
+        <div class="experience-card">
+          <h3>Senior Full Stack Developer</h3>
+          <h4>Tech Innovations Inc. | 2018 - Present</h4>
+          <p>Lead developer for enterprise-scale web applications, managing teams of 5-8 developers. Expertise in React, Node.js, PostgreSQL, and AWS architecture.</p>
+          <div>
+            <span class="experience-tag">JavaScript</span>
+            <span class="experience-tag">React</span>
+            <span class="experience-tag">Node.js</span>
+            <span class="experience-tag">AWS</span>
+            <span class="experience-tag">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="experience-card">
+          <h3>Lead Game Developer</h3>
+          <h4>GameForge Studios | 2012 - 2018</h4>
+          <p>Directed development of 3D multiplayer games using Unity and C#. Optimized rendering pipelines and implemented netcode for smooth multiplayer experiences.</p>
+          <div>
+            <span class="experience-tag">C#</span>
+            <span class="experience-tag">Unity</span>
+            <span class="experience-tag">3D Graphics</span>
+            <span class="experience-tag">Multiplayer</span>
+            <span class="experience-tag">Game Design</span>
+          </div>
+        </div>
+        <div class="experience-card">
+          <h3>Web Applications Engineer</h3>
+          <h4>WebSolutions Ltd. | 2008 - 2012</h4>
+          <p>Built responsive web applications using PHP, MySQL, and jQuery. Focused on e-commerce platforms and content management systems.</p>
+          <div>
+            <span class="experience-tag">PHP</span>
+            <span class="experience-tag">MySQL</span>
+            <span class="experience-tag">jQuery</span>
+            <span class="experience-tag">E-commerce</span>
+            <span class="experience-tag">Responsive Design</span>
+          </div>
+        </div>
+        <div class="experience-card">
+          <h3>Software Developer</h3>
+          <h4>CodeCraft Solutions | 2004 - 2008</h4>
+          <p>Developed desktop applications and early web apps using VB.NET, C++, and SQL Server. Laid foundation for full-stack expertise.</p>
+          <div>
+            <span class="experience-tag">VB.NET</span>
+            <span class="experience-tag">C++</span>
+            <span class="experience-tag">SQL Server</span>
+            <span class="experience-tag">Desktop Apps</span>
+            <span class="experience-tag">WinForms</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-image">
+            Game Engine
+          </div>
+          <div class="project-content">
+            <h3>Custom Game Engine</h3>
+            <p>Built from scratch in C++ with OpenGL rendering, physics simulation, and asset pipeline. Supports both 2D and 3D games with modding capabilities.</p>
+            <div class="project-tech">
+              <span>C++</span>
+              <span>OpenGL</span>
+              <span>Physics</span>
+              <span>GLSL</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-links github">GitHub</a>
+              <a href="#" class="project-links demo">Demo</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">
+            E-commerce Platform
+          </div>
+          <div class="project-content">
+            <h3>Scalable E-commerce Solution</h3>
+            <p>Full-stack platform handling 10K+ daily users with React frontend, Node.js microservices, and Redis caching. Integrated payment processing and inventory management.</p>
+            <div class="project-tech">
+              <span>React</span>
+              <span>Node.js</span>
+              <span>Redis</span>
+              <span>PostgreSQL</span>
+              <span>Docker</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-links github">GitHub</a>
+              <a href="#" class="project-links demo">Demo</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">
+            Real-time Chat App
+          </div>
+          <div class="project-content">
+            <h3>WebSocket Chat Application</h3>
+            <p>Real-time messaging app with rooms, file sharing, and end-to-end encryption. Built with Vue.js, Socket.io, and Express.js backend.</p>
+            <div class="project-tech">
+              <span>Vue.js</span>
+              <span>Socket.io</span>
+              <span>Express.js</span>
+              <span>WebSocket</span>
+              <span>JWT</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-links github">GitHub</a>
+              <a href="#" class="project-links demo">Demo</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">
+            Data Analytics Dashboard
+          </div>
+          <div class="project-content">
+            <h3>Business Intelligence Dashboard</h3>
+            <p>Analytics platform visualizing complex datasets with D3.js and Chart.js. Features drag-and-drop report builder and export capabilities.</p>
+            <div class="project-tech">
+              <span>D3.js</span>
+              <span>Chart.js</span>
+              <span>Python</span>
+              <span>Pandas</span>
+              <span>Flask</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-links github">GitHub</a>
+              <a href="#" class="project-links demo">Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skills-category">
+          <h3>Languages</h3>
+          <div class="skills-list">
+            <span class="skill-tag">JavaScript/TypeScript</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C#</span>
+            <span class="skill-tag">PHP</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">HTML5/CSS3</span>
+          </div>
+        </div>
+        <div class="skills-category">
+          <h3>Frontend</h3>
+          <div class="skills-list">
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Vue.js</span>
+            <span class="skill-tag">Angular</span>
+            <span class="skill-tag">Svelte</span>
+            <span class="skill-tag">Next.js</span>
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">Bootstrap</span>
+          </div>
+        </div>
+        <div class="skills-category">
+          <h3>Backend</h3>
+          <div class="skills-list">
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Express.js</span>
+            <span class="skill-tag">Django</span>
+            <span class="skill-tag">Flask</span>
+            <span class="skill-tag">Spring Boot</span>
+            <span class="skill-tag">Laravel</span>
+            <span class="skill-tag">ASP.NET</span>
+          </div>
+        </div>
+        <div class="skills-category">
+          <h3>Databases</h3>
+          <div class="skills-list">
+            <span class="skill-tag">PostgreSQL</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">Redis</span>
+            <span class="skill-tag">SQL Server</span>
+            <span class="skill-tag">DynamoDB</span>
+          </div>
+        </div>
+        <div class="skills-category">
+          <h3>DevOps & Cloud</h3>
+          <div class="skills-list">
+            <span class="skill-tag">AWS</span>
+            <span class="skill-tag">Azure</span>
+            <span class="skill-tag">Google Cloud</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Kubernetes</span>
+            <span class="skill-tag">CI/CD</span>
+            <span class="skill-tag">Terraform</span>
+            <span class="skill-tag">NGINX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="contact-content">
+        <p>I'm always interested in discussing new projects, collaborations, or opportunities. Feel free to reach out through any of the channels below.</p>
+        <div class="contact-info">
+          <i>📧</i>
+          <div>
+            <h4>Email</h4>
+            <p>lesik.surgay@email.com</p>
+          </div>
+        </div>
+        <div class="contact-info">
+          <i>💼</i>
+          <div>
+            <h4>LinkedIn</h4>
+            <p>linkedin.com/in/lesiksurgay</p>
+          </div>
+        </div>
+        <div class="contact-info">
+          <i>🐙</i>
+          <div>
+            <h4>GitHub</h4>
+            <p>github.com/lesiksurgay</p>
+          </div>
+        </div>
+        <div class="contact-info">
+          <i>💬</i>
+          <div>
+            <h4>Telegram</h4>
+            <p>@lesiksurgay</p>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="GitHub">🐙</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Telegram">✈️</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Lesik Surgay. All rights reserved.</p>
+  </footer>
+</body>
+</html>
